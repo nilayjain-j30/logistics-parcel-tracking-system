@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>User Management | LOGISTIX</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <span class="brand-icon">L</span>
+            <span>LOGISTIX</span>
+        </div>
+
+        <nav class="sidebar-menu" aria-label="Main navigation">
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a href="dashboard.html"
+               data-roles="ADMIN"
+               class="menu-item">
+                <span>▦</span>
+                Dashboard
+            </a>
+
+            <a href="shipments.html"
+               data-roles="ADMIN,STAFF,CUSTOMER"
+               class="menu-item">
+                <span>📦</span>
+                Shipments
+            </a>
+
+            <a href="tracking.html"
+               data-roles="ADMIN,STAFF,CUSTOMER"
+               class="menu-item">
+                <span>📍</span>
+                Track Shipment
+            </a>
+
+            <a href="hubs.html"
+               data-roles="ADMIN,STAFF"
+               class="menu-item">
+                <span>🏢</span>
+                Hubs
+            </a>
+
+            <a href="deliveries.html"
+               data-roles="ADMIN,STAFF"
+               class="menu-item">
+                <span>🚚</span>
+                Deliveries
+            </a>
+
+            <a href="users.html"
+               data-roles="ADMIN"
+               class="menu-item active"
+               aria-current="page">
+                <span>👥</span>
+                User Management
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+
+
+            <button type="button"
+                    class="logout-button"
+                    onclick="logout()">
+                <span>↪</span>
+                Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+
+            <div>
+                <h1>User Management</h1>
+                <p>View and manage customers, staff and administrators.</p>
+            </div>
+
+            <div class="header-right">
+                <span id="currentDate"></span>
+            </div>
+
+        </header>
+
+
+        <!-- USER STATISTICS -->
+        <section class="delivery-stats">
+
+            <div class="delivery-stat-card">
+                <span>Total Users</span>
+                <h2 id="totalUsers">0</h2>
+            </div>
+
+            <div class="delivery-stat-card">
+                <span>Customers</span>
+                <h2 id="totalCustomers">0</h2>
+            </div>
+
+            <div class="delivery-stat-card">
+                <span>Staff</span>
+                <h2 id="totalStaff">0</h2>
+            </div>
+
+            <div class="delivery-stat-card">
+                <span>Administrators</span>
+                <h2 id="totalAdmins">0</h2>
+            </div>
+
+        </section>
+
+
+        <!-- USER LIST -->
+        <section class="delivery-list-card">
+
+            <div class="section-heading">
+                <div>
+                    <h2>All Users</h2>
+                    <p>Manage registered users and their roles.</p>
+                </div>
+
+                <button type="button"
+                        class="secondary-btn"
+                        onclick="loadUsers()">
+                    ↻ Refresh
+                </button>
+            </div>
+
+
+            <!-- FILTERS -->
+            <div class="delivery-filters">
+
+                <button type="button"
+                        class="delivery-tab active"
+                        data-role="ALL">
+                    All Users
+                </button>
+
+                <button type="button"
+                        class="delivery-tab"
+                        data-role="CUSTOMER">
+                    Customers
+                </button>
+
+                <button type="button"
+                        class="delivery-tab"
+                        data-role="STAFF">
+                    Staff
+                </button>
+
+                <button type="button"
+                        class="delivery-tab"
+                        data-role="ADMIN">
+                    Admins
+                </button>
+
+            </div>
+
+
+            <p id="userMessage" role="status" aria-live="polite"></p>
+
+
+            <!-- USER TABLE -->
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Mobile</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="userTableBody">
+
+                    <tr>
+                        <td colspan="7">Loading users...</td>
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="../js/app.js"></script>
+<script src="../js/users.js"></script>
+
+</body>
+</html>

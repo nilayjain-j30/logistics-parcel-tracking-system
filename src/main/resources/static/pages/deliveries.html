@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Delivery Management | LOGISTIX</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <span class="brand-icon">L</span>
+            <span>LOGISTIX</span>
+        </div>
+
+        <!-- NAVIGATION -->
+        <nav class="sidebar-menu" aria-label="Main navigation">
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a href="dashboard.html"
+               data-roles="ADMIN"
+               class="menu-item">
+                <span aria-hidden="true">▦</span>
+                Dashboard
+            </a>
+
+            <a href="shipments.html"
+               data-roles="ADMIN,STAFF,CUSTOMER"
+               class="menu-item">
+                <span aria-hidden="true">📦</span>
+                Shipments
+            </a>
+
+            <a href="tracking.html"
+               data-roles="ADMIN,STAFF,CUSTOMER"
+               class="menu-item">
+                <span aria-hidden="true">📍</span>
+                Track Shipment
+            </a>
+
+            <a href="hubs.html"
+               data-roles="ADMIN,STAFF"
+               class="menu-item">
+                <span aria-hidden="true">🏢</span>
+                Hubs
+            </a>
+
+            <a href="deliveries.html"
+               data-roles="ADMIN,STAFF"
+               class="menu-item active"
+               aria-current="page">
+                <span aria-hidden="true">🚚</span>
+                Deliveries
+            </a>
+
+            <a href="users.html"
+               data-roles="ADMIN"
+               class="menu-item">
+                <span>👥</span>
+                User Management
+            </a>
+
+        </nav>
+
+        <!-- SIDEBAR BOTTOM -->
+        <div class="sidebar-bottom">
+
+
+
+            <button type="button"
+                    class="logout-button"
+                    onclick="logout()">
+                <span aria-hidden="true">↪</span>
+                Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <!-- HEADER -->
+        <header class="dashboard-header">
+
+            <div>
+                <h1>Delivery Management</h1>
+                <p>Monitor and manage shipment delivery operations.</p>
+            </div>
+
+            <div class="header-right">
+
+                <span id="currentDate"></span>
+
+                <button type="button"
+                        class="secondary-btn"
+                        onclick="loadDeliveries('ready')">
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- DELIVERY STATISTICS -->
+        <section class="delivery-stats"
+                 aria-label="Delivery statistics">
+
+            <div class="delivery-stat-card">
+                <span>Ready for Delivery</span>
+                <h2 id="readyCount">0</h2>
+            </div>
+
+            <div class="delivery-stat-card">
+                <span>Out for Delivery</span>
+                <h2 id="outForDeliveryCount">0</h2>
+            </div>
+
+            <div class="delivery-stat-card">
+                <span>Delivered</span>
+                <h2 id="deliveredCount">0</h2>
+            </div>
+
+            <div class="delivery-stat-card">
+                <span>Failed Deliveries</span>
+                <h2 id="failedCount">0</h2>
+            </div>
+
+        </section>
+
+
+        <!-- DELIVERY LIST -->
+        <section class="delivery-list-card">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Shipment Deliveries</h2>
+                    <p>Filter shipments by their current delivery status.</p>
+                </div>
+
+            </div>
+
+
+            <!-- FILTER TABS -->
+            <div class="delivery-filters"
+                 role="group"
+                 aria-label="Filter deliveries">
+
+                <button type="button"
+                        class="delivery-tab active"
+                        data-status="ready">
+                    Ready for Delivery
+                </button>
+
+                <button type="button"
+                        class="delivery-tab"
+                        data-status="out">
+                    Out for Delivery
+                </button>
+
+                <button type="button"
+                        class="delivery-tab"
+                        data-status="delivered">
+                    Delivered
+                </button>
+
+                <button type="button"
+                        class="delivery-tab"
+                        data-status="failed">
+                    Failed
+                </button>
+
+            </div>
+
+
+            <!-- STATUS MESSAGE -->
+            <p id="deliveryMessage"
+               role="status"
+               aria-live="polite"></p>
+
+
+            <!-- DELIVERY TABLE -->
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                    <tr>
+                        <th scope="col">Tracking Number</th>
+                        <th scope="col">Sender</th>
+                        <th scope="col">Receiver</th>
+                        <th scope="col">Origin Hub</th>
+                        <th scope="col">Destination Hub</th>
+                        <th scope="col">Weight</th>
+                        <th scope="col">Status</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="deliveryTableBody">
+
+                    <tr>
+                        <td colspan="7">
+                            Loading deliveries...
+                        </td>
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="../js/app.js"></script>
+<script src="../js/deliveries.js"></script>
+
+</body>
+
+</html>

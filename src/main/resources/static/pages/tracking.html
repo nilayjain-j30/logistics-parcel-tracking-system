@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shipment Tracking | LOGISTIX</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <span class="brand-icon">L</span>
+            <span>LOGISTIX</span>
+        </div>
+
+        <!-- NAVIGATION -->
+        <nav class="sidebar-menu" aria-label="Main navigation">
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a href="dashboard.html"
+               data-roles="ADMIN"
+               class="menu-item">
+                <span aria-hidden="true">▦</span>
+                Dashboard
+            </a>
+
+            <a href="shipments.html"
+               data-roles="ADMIN,STAFF,CUSTOMER"
+               class="menu-item">
+                <span aria-hidden="true">📦</span>
+                Shipments
+            </a>
+
+            <a href="tracking.html"
+               data-roles="ADMIN,STAFF,CUSTOMER"
+               class="menu-item active"
+               aria-current="page">
+                <span aria-hidden="true">📍</span>
+                Track Shipment
+            </a>
+
+            <a href="hubs.html"
+               data-roles="ADMIN,STAFF"
+               class="menu-item">
+                <span aria-hidden="true">🏢</span>
+                Hubs
+            </a>
+
+            <a href="deliveries.html"
+               data-roles="ADMIN,STAFF"
+               class="menu-item">
+                <span aria-hidden="true">🚚</span>
+                Deliveries
+            </a>
+
+            <a href="users.html"
+               data-roles="ADMIN"
+               class="menu-item">
+                <span>👥</span>
+                User Management
+            </a>
+
+        </nav>
+
+        <!-- SIDEBAR BOTTOM -->
+        <div class="sidebar-bottom">
+
+
+            <button type="button"
+                    class="logout-button"
+                    onclick="logout()">
+                <span aria-hidden="true">↪</span>
+                Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <!-- PAGE HEADER -->
+        <header class="dashboard-header">
+
+            <div>
+                <h1>Shipment Tracking</h1>
+                <p>Track your parcel and view its complete journey.</p>
+            </div>
+
+        </header>
+
+
+        <!-- TRACKING SEARCH -->
+        <section class="tracking-search-card">
+
+            <h2>Track Your Shipment</h2>
+
+            <p>
+                Enter your tracking number to see the latest shipment details.
+            </p>
+
+            <form id="trackingForm"
+                  class="tracking-search-form">
+
+                <div class="form-group">
+
+                    <label for="trackingNumber">
+                        Tracking Number
+                    </label>
+
+                    <input
+                            type="text"
+                            id="trackingNumber"
+                            placeholder="Example: LGS1234567890"
+                            maxlength="30"
+                            autocomplete="off"
+                            required>
+
+                </div>
+
+                <button type="submit">
+                    Track Shipment
+                </button>
+
+            </form>
+
+            <p id="trackingMessage"
+               role="status"
+               aria-live="polite"></p>
+
+        </section>
+
+
+        <!-- TRACKING RESULT -->
+        <section id="trackingResult"
+                 class="tracking-result"
+                 hidden>
+
+            <!-- TRACKING SUMMARY -->
+            <div class="tracking-summary">
+
+                <div>
+                    <span>Tracking Number</span>
+                    <h2 id="resultTrackingNumber">-</h2>
+                </div>
+
+                <div>
+                    <span>Current Status</span>
+                    <h3 id="currentStatus">-</h3>
+                </div>
+
+            </div>
+
+
+            <!-- SHIPMENT DETAILS -->
+            <div class="tracking-details-grid">
+
+                <div class="tracking-detail-card">
+                    <span>Sender</span>
+                    <h3 id="senderName">-</h3>
+                </div>
+
+                <div class="tracking-detail-card">
+                    <span>Receiver</span>
+                    <h3 id="receiverName">-</h3>
+                </div>
+
+                <div class="tracking-detail-card">
+                    <span>Origin Hub</span>
+                    <h3 id="originHub">-</h3>
+                </div>
+
+                <div class="tracking-detail-card">
+                    <span>Destination Hub</span>
+                    <h3 id="destinationHub">-</h3>
+                </div>
+
+            </div>
+
+
+            <!-- TRACKING HISTORY -->
+            <div class="tracking-history-card">
+
+                <h2>Shipment Journey</h2>
+
+                <div id="trackingHistory"
+                     class="tracking-timeline"
+                     aria-live="polite">
+                </div>
+
+            </div>
+
+
+            <!-- ADMIN / STAFF STATUS UPDATE -->
+            <section id="statusUpdateSection"
+                     class="content-card"
+                     hidden>
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Update Shipment Status</h2>
+                        <p>
+                            Record the latest shipment movement or delivery update.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <form id="statusUpdateForm">
+
+                    <div class="form-group">
+
+                        <label for="newStatus">
+                            New Status
+                        </label>
+
+                        <select id="newStatus" required>
+
+                            <option value="">
+                                Select Status
+                            </option>
+
+                            <option value="PICKED_UP">
+                                Picked Up
+                            </option>
+
+                            <option value="IN_TRANSIT">
+                                In Transit
+                            </option>
+
+                            <option value="AT_DESTINATION_HUB">
+                                At Destination Hub
+                            </option>
+
+                            <option value="OUT_FOR_DELIVERY">
+                                Out for Delivery
+                            </option>
+
+                            <option value="DELIVERED">
+                                Delivered
+                            </option>
+
+                            <option value="DELIVERY_FAILED">
+                                Delivery Failed
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="updateLocation">
+                            Current Location
+                        </label>
+
+                        <input
+                                type="text"
+                                id="updateLocation"
+                                placeholder="Enter current location"
+                                maxlength="150"
+                                required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="updateDescription">
+                            Description
+                        </label>
+
+                        <textarea
+                                id="updateDescription"
+                                placeholder="Enter shipment update details"
+                                rows="4"
+                                maxlength="500"
+                                required></textarea>
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <button type="submit"
+                                class="primary-btn">
+                            Update Status
+                        </button>
+
+                    </div>
+
+                    <p id="statusUpdateMessage"
+                       role="status"
+                       aria-live="polite"></p>
+
+                </form>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="../js/app.js"></script>
+<script src="../js/tracking.js"></script>
+
+</body>
+
+</html>

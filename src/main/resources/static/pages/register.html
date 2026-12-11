@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | Logistix</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="auth-page">
+
+<div class="auth-container">
+
+    <div class="auth-left">
+
+        <div class="brand">
+            <span class="brand-icon">L</span>
+            <span>LOGISTIX</span>
+        </div>
+
+        <div class="auth-content">
+            <h1>Your delivery journey starts here.</h1>
+
+            <p>
+                Create your account and experience
+                simpler, smarter shipment management.
+            </p>
+
+            <div class="auth-features">
+                <div>
+                    <h3>Easy</h3>
+                    <span>Shipment Booking</span>
+                </div>
+
+                <div>
+                    <h3>Live</h3>
+                    <span>Shipment Tracking</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="auth-right">
+
+        <div class="login-form">
+
+            <h2>Create Account</h2>
+
+            <p class="form-subtitle">
+                Register as a new customer.
+            </p>
+
+            <form id="registerForm">
+
+                <div class="form-group">
+                    <label>Full Name</label>
+
+                    <input
+                            type="text"
+                            id="name"
+                            placeholder="Enter your full name"
+                            required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+
+                    <input
+                            type="email"
+                            id="email"
+                            placeholder="Enter your email"
+                            required>
+                </div>
+
+                <div class="form-group">
+                    <label>Mobile Number</label>
+
+                    <input
+                            type="tel"
+                            id="mobile"
+                            placeholder="Enter your mobile number"
+                            pattern="[0-9]{10}"
+                            maxlength="10"
+                            required>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+
+                    <input
+                            type="password"
+                            id="password"
+                            placeholder="Create a password"
+                            minlength="6"
+                            required>
+                </div>
+
+                <div class="form-group">
+                    <label>Confirm Password</label>
+
+                    <input
+                            type="password"
+                            id="confirmPassword"
+                            placeholder="Confirm your password"
+                            minlength="6"
+                            required>
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    Create Account
+                </button>
+
+                <p id="registerMessage"></p>
+
+            </form>
+
+            <div class="register-link">
+                Already have an account?
+                <a href="login.html">Sign In</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="../js/app.js"></script>
+<script src="../js/register.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hub Management | LOGISTIX</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <span class="brand-icon">L</span>
+            <span>LOGISTIX</span>
+        </div>
+
+        <!-- NAVIGATION -->
+        <nav class="sidebar-menu" aria-label="Main navigation">
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a href="dashboard.html"
+               data-roles="ADMIN"
+               class="menu-item">
+                <span aria-hidden="true">▦</span>
+                Dashboard
+            </a>
+
+            <a href="shipments.html"
+               data-roles="ADMIN,STAFF,CUSTOMER"
+               class="menu-item">
+                <span aria-hidden="true">📦</span>
+                Shipments
+            </a>
+
+            <a href="tracking.html"
+               data-roles="ADMIN,STAFF,CUSTOMER"
+               class="menu-item">
+                <span aria-hidden="true">📍</span>
+                Track Shipment
+            </a>
+
+            <a href="hubs.html"
+               data-roles="ADMIN,STAFF"
+               class="menu-item active"
+               aria-current="page">
+                <span aria-hidden="true">🏢</span>
+                Hubs
+            </a>
+
+            <a href="deliveries.html"
+               data-roles="ADMIN,STAFF"
+               class="menu-item">
+                <span aria-hidden="true">🚚</span>
+                Deliveries
+            </a>
+
+            <a href="users.html"
+               data-roles="ADMIN"
+               class="menu-item">
+                <span>👥</span>
+                User Management
+            </a>
+
+        </nav>
+
+        <!-- SIDEBAR BOTTOM -->
+        <div class="sidebar-bottom">
+
+
+
+            <button type="button"
+                    class="logout-button"
+                    onclick="logout()">
+                <span aria-hidden="true">↪</span>
+                Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <!-- HEADER -->
+        <header class="dashboard-header">
+
+            <div>
+                <h1>Hub Management</h1>
+                <p>Manage your logistics hubs and locations.</p>
+            </div>
+
+            <div class="header-right">
+
+                <button type="button"
+                        class="primary-btn"
+                        onclick="openHubForm()">
+                    + Add New Hub
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- ADD / EDIT HUB FORM -->
+        <section class="hub-form-card"
+                 id="hubFormCard"
+                 hidden>
+
+            <div class="section-heading">
+
+                <h2 id="formTitle">Add New Hub</h2>
+
+                <button type="button"
+                        class="close-btn"
+                        onclick="closeHubForm()"
+                        aria-label="Close hub form">
+                    ✕
+                </button>
+
+            </div>
+
+
+            <form id="hubForm">
+
+                <input type="hidden" id="hubId">
+
+                <div class="hub-form-grid">
+
+                    <div class="form-group">
+                        <label for="hubName">Hub Name</label>
+                        <input type="text"
+                               id="hubName"
+                               placeholder="Enter hub name"
+                               maxlength="100"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hubCode">Hub Code</label>
+                        <input type="text"
+                               id="hubCode"
+                               placeholder="Enter unique hub code"
+                               maxlength="30"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <input type="text"
+                               id="address"
+                               placeholder="Enter hub address"
+                               maxlength="255"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input type="text"
+                               id="city"
+                               placeholder="Enter city"
+                               maxlength="100"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="state">State</label>
+                        <input type="text"
+                               id="state"
+                               placeholder="Enter state"
+                               maxlength="100"
+                               required>
+                    </div>
+
+                </div>
+
+
+                <!-- FORM MESSAGE -->
+                <p id="hubMessage"
+                   role="status"
+                   aria-live="polite"></p>
+
+
+                <!-- FORM ACTIONS -->
+                <div class="form-actions">
+
+                    <button type="button"
+                            class="secondary-btn"
+                            onclick="closeHubForm()">
+                        Cancel
+                    </button>
+
+                    <button type="submit"
+                            class="primary-btn"
+                            id="saveHubBtn">
+                        Save Hub
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- HUB LIST -->
+        <section class="hub-list-card">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>All Hubs</h2>
+                    <p>View and manage registered hubs.</p>
+                </div>
+
+                <button type="button"
+                        class="secondary-btn"
+                        onclick="loadHubs()">
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+
+            <!-- HUB TABLE -->
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                    <tr>
+                        <th scope="col">Hub Name</th>
+                        <th scope="col">Hub Code</th>
+                        <th scope="col">City</th>
+                        <th scope="col">State</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="hubTableBody">
+
+                    <tr>
+                        <td colspan="6">
+                            Loading hubs...
+                        </td>
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="../js/app.js"></script>
+<script src="../js/hubs.js"></script>
+
+</body>
+
+</html>
